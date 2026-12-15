@@ -24,6 +24,21 @@ button.action{border:1px solid var(--line);background:#202d49;color:var(--txt);p
 .stage-note{text-align:center;color:var(--muted);font-size:13px}.log{max-height:190px;overflow:auto;display:grid;gap:7px}.log div{padding:8px 10px;border-left:2px solid #47758b;background:#101b30;border-radius:0 7px 7px 0;font-size:13px}
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.info{background:#10192c;border:1px solid var(--line);border-radius:10px;padding:13px}.info p{margin:5px 0 0;color:var(--muted);font-size:13px}
 .progress{height:6px;background:#26324a;border-radius:9px;overflow:hidden;margin-top:12px}.bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));width:0%;transition:width .2s}
+
+.architecture{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.arch-card{background:#0e172a;border:1px solid var(--line);border-radius:13px;padding:16px;overflow:hidden}
+.arch-card h3{display:flex;align-items:center;gap:8px}.arch-flow{display:flex;align-items:stretch;gap:7px;margin:14px 0;flex-wrap:wrap}
+.arch-node{flex:1;min-width:105px;background:#172641;border:1px solid #385477;border-radius:10px;padding:12px 9px;text-align:center}
+.arch-node b{display:block;font-size:12px;color:var(--cyan)}.arch-node span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.arch-arrow{align-self:center;color:var(--violet);font-size:20px;font-weight:900}
+.arch-foot{font-size:12px;color:var(--muted);margin:8px 0 0}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+.pipe{padding:12px 8px;text-align:center;background:#101a2e;border:1px solid var(--line);border-radius:10px;opacity:.55;transition:.2s}
+.pipe b{display:block;font-size:12px}.pipe small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.pipe.on{opacity:1;border-color:var(--cyan);background:#123247;box-shadow:0 0 0 1px #55d6e833}
+.pipe.past{opacity:1;border-color:#397b61;background:#123326}
+.architecture-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:800px){.architecture{grid-template-columns:1fr}.pipeline{grid-template-columns:repeat(2,1fr)}}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:800px){main{grid-template-columns:1fr}.sidebar{order:0}.content{order:1}.alg{width:auto;display:inline-block}.sidebar nav{display:flex;flex-wrap:wrap;gap:5px}.group-title{width:100%}.info-grid{grid-template-columns:1fr}}
 </style>
@@ -38,11 +53,29 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <button class="alg" data-id="binary">Binary Search</button><button class="alg" data-id="gcd">Euclid (GCD)</button><button class="alg" data-id="power">Exponentiation</button>
 </nav><p class="small" style="margin-top:18px">Pilih algoritma, ubah input, lalu jalankan simulasi menggunakan tombol langkah atau putar otomatis.</p></aside>
 <section class="content">
+<div class="panel">
+ <div class="topline"><div><div class="eyebrow">GAMBARAN SISTEM</div><h2>Arsitektur pendekatan algoritma</h2><p class="desc">Dua strategi menyelesaikan masalah dengan pola proses yang berbeda.</p></div><span class="badge">Concept map</span></div>
+ <div class="architecture">
+  <article class="arch-card"><h3><span class="tag">01</span> Divide and Conquer</h3><p class="small">Masalah dibagi menjadi beberapa submasalah, diselesaikan, lalu hasilnya digabungkan.</p>
+   <div class="arch-flow"><div class="arch-node"><b>INPUT</b><span>Masalah awal</span></div><div class="arch-arrow">→</div><div class="arch-node"><b>DIVIDE</b><span>Pecah menjadi submasalah</span></div></div>
+   <div class="arch-flow"><div class="arch-node"><b>CONQUER</b><span>Selesaikan tiap bagian</span></div><div class="arch-arrow">→</div><div class="arch-node"><b>COMBINE</b><span>Gabungkan solusi</span></div></div>
+   <p class="arch-foot">Contoh: Merge Sort, Min–Max, Convex Hull.</p>
+  </article>
+  <article class="arch-card"><h3><span class="tag">02</span> Decrease and Conquer</h3><p class="small">Ukuran masalah dikurangi, satu submasalah diselesaikan, lalu proses diulang hingga kondisi dasar.</p>
+   <div class="arch-flow"><div class="arch-node"><b>INPUT</b><span>Masalah awal</span></div><div class="arch-arrow">→</div><div class="arch-node"><b>DECREASE</b><span>Perkecil masalah</span></div></div>
+   <div class="arch-flow"><div class="arch-node"><b>SOLVE</b><span>Proses submasalah</span></div><div class="arch-arrow">→</div><div class="arch-node"><b>BASE CASE</b><span>Berhenti saat selesai</span></div></div>
+   <p class="arch-foot">Contoh: Binary Search, Euclid GCD, Exponentiation.</p>
+  </article>
+ </div>
+ <div class="info-grid" style="margin-top:12px"><div class="info"><h3>Perbedaan inti</h3><p>Divide and Conquer biasanya menghasilkan beberapa submasalah. Decrease and Conquer melanjutkan hanya pada satu masalah yang ukurannya lebih kecil.</p></div><div class="info"><h3>Alur kerja aplikasi</h3><p>Input pengguna → pembentukan langkah algoritma → animasi proses → catatan langkah → hasil dan analisis.</p></div></div>
+</div>
 <div class="panel"><div class="topline"><div><div class="eyebrow" id="category">DIVIDE AND CONQUER</div><h2 id="title">Merge Sort</h2><p class="desc" id="desc"></p></div><span class="badge" id="complexity">O(n log n)</span></div>
 <div class="controls" id="inputs"></div>
 <div class="controls"><button class="action primary" id="play">▶ Putar</button><button class="action" id="prev">← Sebelumnya</button><button class="action" id="next">Langkah berikutnya →</button><button class="action" id="reset">↺ Ulangi</button><label>Kecepatan<select id="speed"><option value="1200">Lambat</option><option value="650" selected>Normal</option><option value="250">Cepat</option></select></label></div>
 <div class="progress"><div class="bar" id="bar"></div></div></div>
-<div class="panel"><h2>Visualisasi proses</h2><div class="stage" id="stage"><div class="stage-note">Tekan “Langkah berikutnya” untuk memulai.</div></div></div>
+<div class="panel"><div class="architecture-title"><h2>Visual simulasi bertahap</h2><span class="badge" id="phaseLabel">Siap dimulai</span></div>
+<div class="pipeline" id="pipeline"><div class="pipe"><b>INPUT</b><small>Data awal</small></div><div class="pipe"><b>PROSES</b><small>Operasi inti</small></div><div class="pipe"><b>PEMERIKSAAN</b><small>Evaluasi hasil</small></div><div class="pipe"><b>OUTPUT</b><small>Solusi akhir</small></div></div>
+<div class="stage" id="stage"><div class="stage-note">Tekan “Langkah berikutnya” untuk memulai.</div></div></div>
 <div class="panel"><h2>Jejak langkah algoritma</h2><div class="log" id="log"><div>Simulasi belum dijalankan.</div></div></div>
 <div class="info-grid"><div class="info"><h3>Bagaimana algoritma bekerja?</h3><p id="how"></p></div><div class="info"><h3>Karakteristik paradigma</h3><p id="feature"></p></div></div>
 </section></main><footer>Algorithm Playground · Dibuat untuk pembelajaran Topics in Programming</footer>
@@ -73,7 +106,7 @@ if(current==='closest'){let pts=parsePts(vals[0]);let best=Infinity,pair=null;fo
 if(!steps.length)add('Masukkan data yang valid untuk menjalankan simulasi.',[],[]);
 render();
 }
-function render(){let s=steps[index];$('#bar').style.width=(steps.length?Math.max(0,(index+1)/steps.length*100):0)+'%';if(!s){$('#stage').innerHTML='<div class="stage-note">Tekan “Langkah berikutnya” untuk memulai simulasi.</div>';$('#log').innerHTML='<div>Simulasi belum dijalankan.</div>';return}
+function render(){let s=steps[index];let pipes=[...document.querySelectorAll('#pipeline .pipe')];let phase=index<0?0:index===steps.length-1?3:Math.min(2,Math.floor((index+1)/Math.max(1,steps.length)*3));pipes.forEach((p,i)=>p.classList.toggle('on',i===phase));pipes.forEach((p,i)=>p.classList.toggle('past',i<phase));$('#phaseLabel').textContent=index<0?'Siap dimulai':phase===3?'Solusi akhir':phase===0?'Membaca input':phase===1?'Menjalankan strategi':'Mengevaluasi langkah';$('#bar').style.width=(steps.length?Math.max(0,(index+1)/steps.length*100):0)+'%';if(!s){$('#stage').innerHTML='<div class="stage-note">Tekan “Langkah berikutnya” untuk memulai simulasi.</div>';$('#log').innerHTML='<div>Simulasi belum dijalankan.</div>';return}
 let arr=s.arr||[];$('#stage').innerHTML='<div class="stage-note">'+esc(s.label)+'</div><div class="array">'+arr.map((v,i)=>'<div class="cell '+(s.cls[i]||'')+'">'+esc(String(v))+'<small>'+i+'</small></div>').join('')+'</div><div class="stage-note">Langkah '+(index+1)+' dari '+steps.length+'</div>';
 $('#log').innerHTML=steps.slice(0,index+1).map((x,i)=>'<div><b>'+(i+1)+'.</b> '+esc(x.label)+'</div>').join('');$('#log').scrollTop=$('#log').scrollHeight}
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
