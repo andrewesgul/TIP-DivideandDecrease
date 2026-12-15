@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algorithm Playground — Divide & Decrease</title>
+<style>
+:root{--bg:#0b1020;--panel:#131b30;--panel2:#1a2540;--line:#2b3958;--txt:#edf3ff;--muted:#9eacc8;--cyan:#55d6e8;--violet:#a995ff;--green:#73dfad;--orange:#ffbf69}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#1b2a4b 0,transparent 45%),var(--bg);color:var(--txt);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:28px max(22px,calc((100% - 1180px)/2));border-bottom:1px solid var(--line);background:#0b1020cc}
+.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}h1{font-size:clamp(27px,4vw,42px);line-height:1.1;margin:8px 0}header p{color:var(--muted);max-width:720px;margin:10px 0 0}
+main{max-width:1180px;margin:24px auto;padding:0 20px 60px;display:grid;grid-template-columns:280px 1fr;gap:20px}
+.panel{background:linear-gradient(145deg,var(--panel),#10182b);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 35px #0002}
+h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.group-title{margin:16px 0 7px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800}
+.alg{width:100%;border:1px solid transparent;background:transparent;color:var(--muted);padding:10px 11px;text-align:left;border-radius:9px;cursor:pointer;font:inherit}
+.alg:hover{background:var(--panel2);color:var(--txt)}.alg.active{background:#203451;border-color:#3e7188;color:#fff}
+.tag{display:inline-block;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:800;background:#183b45;color:var(--cyan);margin-left:6px}
+.content{display:grid;gap:16px}.topline{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.topline h2{font-size:23px;margin:0}.badge{font-size:11px;color:var(--violet);background:#302953;padding:5px 9px;border-radius:99px;white-space:nowrap}
+.desc{color:var(--muted);margin:8px 0 0}.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:end;margin-top:16px}
+label{display:grid;gap:5px;color:var(--muted);font-size:12px}input,select{background:#0c1426;border:1px solid var(--line);border-radius:8px;color:var(--txt);padding:9px 10px;font:inherit;min-width:90px}
+button.action{border:1px solid var(--line);background:#202d49;color:var(--txt);padding:9px 13px;border-radius:8px;cursor:pointer;font:inherit}button.action.primary{background:#176078;border-color:#27869a}button.action:hover{filter:brightness(1.18)}
+.stage{min-height:210px;background:#0b1325;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.array{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}.cell{min-width:42px;padding:11px 9px;text-align:center;background:#1b2b48;border:1px solid #40577e;border-radius:9px;font-weight:800;position:relative}.cell.active{background:#155064;border-color:var(--cyan);color:#fff}.cell.done{background:#174533;border-color:var(--green)}.cell.pivot{background:#503a20;border-color:var(--orange)}.cell small{display:block;font-size:9px;color:var(--muted);font-weight:500}
+.stage-note{text-align:center;color:var(--muted);font-size:13px}.log{max-height:190px;overflow:auto;display:grid;gap:7px}.log div{padding:8px 10px;border-left:2px solid #47758b;background:#101b30;border-radius:0 7px 7px 0;font-size:13px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.info{background:#10192c;border:1px solid var(--line);border-radius:10px;padding:13px}.info p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.progress{height:6px;background:#26324a;border-radius:9px;overflow:hidden;margin-top:12px}.bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));width:0%;transition:width .2s}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:800px){main{grid-template-columns:1fr}.sidebar{order:0}.content{order:1}.alg{width:auto;display:inline-block}.sidebar nav{display:flex;flex-wrap:wrap;gap:5px}.group-title{width:100%}.info-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Topics in Programming · Pertemuan 12</div><h1>Algorithm Playground</h1><p>Laboratorium visual interaktif untuk memahami cara kerja algoritma <b>Divide and Conquer</b> serta <b>Decrease and Conquer</b> melalui simulasi langkah demi langkah.</p></header>
+<main>
+<aside class="panel sidebar"><h2>Daftar algoritma</h2><nav id="nav">
+<div class="group-title">Divide and Conquer</div>
+<button class="alg active" data-id="merge">Merge Sort</button><button class="alg" data-id="minmax">Min–Max</button><button class="alg" data-id="hull">Convex Hull</button><button class="alg" data-id="closest">Closest Pair</button>
+<div class="group-title">Decrease and Conquer</div>
+<button class="alg" data-id="binary">Binary Search</button><button class="alg" data-id="gcd">Euclid (GCD)</button><button class="alg" data-id="power">Exponentiation</button>
+</nav><p class="small" style="margin-top:18px">Pilih algoritma, ubah input, lalu jalankan simulasi menggunakan tombol langkah atau putar otomatis.</p></aside>
+<section class="content">
+<div class="panel"><div class="topline"><div><div class="eyebrow" id="category">DIVIDE AND CONQUER</div><h2 id="title">Merge Sort</h2><p class="desc" id="desc"></p></div><span class="badge" id="complexity">O(n log n)</span></div>
+<div class="controls" id="inputs"></div>
+<div class="controls"><button class="action primary" id="play">▶ Putar</button><button class="action" id="prev">← Sebelumnya</button><button class="action" id="next">Langkah berikutnya →</button><button class="action" id="reset">↺ Ulangi</button><label>Kecepatan<select id="speed"><option value="1200">Lambat</option><option value="650" selected>Normal</option><option value="250">Cepat</option></select></label></div>
+<div class="progress"><div class="bar" id="bar"></div></div></div>
+<div class="panel"><h2>Visualisasi proses</h2><div class="stage" id="stage"><div class="stage-note">Tekan “Langkah berikutnya” untuk memulai.</div></div></div>
+<div class="panel"><h2>Jejak langkah algoritma</h2><div class="log" id="log"><div>Simulasi belum dijalankan.</div></div></div>
+<div class="info-grid"><div class="info"><h3>Bagaimana algoritma bekerja?</h3><p id="how"></p></div><div class="info"><h3>Karakteristik paradigma</h3><p id="feature"></p></div></div>
+</section></main><footer>Algorithm Playground · Dibuat untuk pembelajaran Topics in Programming</footer>
+<script>
+const $=s=>document.querySelector(s);let current='merge',steps=[],index=-1,timer=null;
+const meta={
+merge:{cat:'DIVIDE AND CONQUER',title:'Merge Sort',desc:'Mengurutkan data dengan membagi array menjadi bagian lebih kecil, mengurutkan tiap bagian, lalu menggabungkannya.',complexity:'O(n log n)',how:'Divide: pecah array menjadi dua hingga berukuran satu. Conquer: gabungkan kembali bagian-bagian dalam urutan yang benar.',feature:'Masalah dipecah menjadi submasalah sejenis. Hasil submasalah digabungkan untuk memperoleh solusi keseluruhan.',fields:[['Data','8,3,5,1,9,2']],},
+minmax:{cat:'DIVIDE AND CONQUER',title:'Min–Max',desc:'Menemukan nilai minimum dan maksimum dengan membagi kumpulan data menjadi dua bagian.',complexity:'O(n)',how:'Bagi data menjadi dua kelompok, cari min dan max masing-masing kelompok, lalu bandingkan hasilnya.',feature:'Pembagian masalah menjadi submasalah dan penggabungan hasil untuk memperoleh nilai minimum serta maksimum.',fields:[['Data','8,3,5,1,9,2']]},
+hull:{cat:'DIVIDE AND CONQUER',title:'Convex Hull',desc:'Mencari poligon cembung terkecil yang mencakup seluruh titik pada bidang dua dimensi.',complexity:'O(n log n)',how:'Titik diurutkan, lalu batas bawah dan batas atas dibangun dengan menghapus titik yang membuat belokan tidak cembung.',feature:'Menyusun solusi geometris dari bagian batas yang dibangun secara bertahap. Visual ini memakai pendekatan monotonic chain.',fields:[['Titik (x,y)','0,0;1,1;2,0;1,2;2,2;3,1;3,3']]},
+closest:{cat:'DIVIDE AND CONQUER',title:'Closest Pair',desc:'Menemukan dua titik dengan jarak Euclidean paling dekat pada bidang dua dimensi.',complexity:'O(n log n)',how:'Urutkan titik berdasarkan koordinat x, bagi menjadi dua sisi, cari pasangan terdekat pada tiap sisi dan periksa area tengah.',feature:'Memecah kumpulan titik menjadi dua submasalah dan membandingkan kandidat terbaik termasuk area pemisah.',fields:[['Titik (x,y)','0,0;2,3;5,4;1,1;6,2;3,2']]},
+binary:{cat:'DECREASE AND CONQUER',title:'Binary Search',desc:'Mencari sebuah nilai pada data terurut dengan mengurangi ruang pencarian menjadi setengah pada setiap langkah.',complexity:'O(log n)',how:'Periksa elemen tengah. Jika belum ditemukan, lanjutkan hanya ke separuh bagian yang mungkin memuat target.',feature:'Ukuran masalah dikurangi secara signifikan pada setiap iterasi, bukan membagi lalu menggabungkan seluruh solusi.',fields:[['Data terurut','2,4,7,9,13,18,21,25'],['Target','18']]},
+gcd:{cat:'DECREASE AND CONQUER',title:'Euclid (GCD)',desc:'Menghitung faktor persekutuan terbesar dari dua bilangan menggunakan operasi sisa bagi.',complexity:'O(log min(a,b))',how:'Ganti pasangan (a,b) menjadi (b, a mod b) sampai sisa bagi bernilai nol.',feature:'Masalah berkurang menjadi satu masalah yang lebih kecil dengan struktur serupa pada setiap iterasi.',fields:[['Bilangan a','252'],['Bilangan b','105']]},
+power:{cat:'DECREASE AND CONQUER',title:'Exponentiation',desc:'Menghitung perpangkatan dengan mengurangi eksponen secara berulang melalui pembagian dua.',complexity:'O(log n)',how:'Jika eksponen genap, kuadratkan basis dan bagi eksponen dua. Jika ganjil, simpan satu faktor basis.',feature:'Eksponen diperkecil setengah pada setiap langkah, sehingga jumlah operasi lebih sedikit daripada perkalian berulang.',fields:[['Basis','3'],['Eksponen','8']]}
+};
+function stop(){if(timer)clearInterval(timer);timer=null;$('#play').textContent='▶ Putar'}
+function parseNums(v){return v.split(',').map(x=>Number(x.trim())).filter(Number.isFinite)}
+function parsePts(v){return v.split(';').map(p=>p.split(',').map(Number)).filter(p=>p.length===2&&p.every(Number.isFinite))}
+function add(label,arr,cls=[]){steps.push({label,arr:arr?arr.slice():null,cls:cls.slice()})}
+function build(){
+stop();steps=[];index=-1;let m=meta[current],vals=[...document.querySelectorAll('#inputs input')].map(x=>x.value);
+if(current==='merge'){let a=parseNums(vals[0]);if(!a.length)a=[8,3,5,1];function sort(x,l=0){if(x.length<=1)return x;let mid=Math.floor(x.length/2);add('Membagi bagian '+x.join(', '),x, x.map((_,i)=>i===mid?'pivot':''));let L=sort(x.slice(0,mid),l),R=sort(x.slice(mid),l+mid),out=[],i=0,j=0;while(i<L.length&&j<R.length)out.push(L[i]<=R[j]?L[i++]:R[j++]);out.push(...L.slice(i),...R.slice(j));add('Menggabungkan menjadi '+out.join(', '),out,out.map(()=> 'done'));return out}sort(a);add('Selesai: data telah terurut.',a,a.map(()=> 'done'))}
+if(current==='minmax'){let a=parseNums(vals[0]);function mm(x){if(x.length===1){add('Basis: min dan max = '+x[0],x,['active']);return [x[0],x[0]]}let mid=Math.floor(x.length/2);add('Membagi data menjadi dua bagian',x,x.map((_,i)=>i===mid?'pivot':''));let l=mm(x.slice(0,mid)),r=mm(x.slice(mid));let z=[Math.min(l[0],r[0]),Math.max(l[1],r[1])];add('Gabungkan hasil: min '+z[0]+', max '+z[1],x,x.map(()=> 'done'));return z}if(a.length) {let z=mm(a);add('Hasil akhir: minimum '+z[0]+' dan maksimum '+z[1],a,a.map(()=> 'done'))}}
+if(current==='binary'){let a=parseNums(vals[0]).sort((x,y)=>x-y),t=Number(vals[1]),lo=0,hi=a.length-1,found=false;while(lo<=hi){let mid=Math.floor((lo+hi)/2);add('Periksa indeks '+mid+' (nilai '+a[mid]+'), rentang ['+lo+'..'+hi+']',a,a.map((_,i)=>i===mid?'pivot':i<lo||i>hi?'':'active'));if(a[mid]===t){found=true;add('Target ditemukan pada indeks '+mid,a,a.map((_,i)=>i===mid?'done':''));break}if(a[mid]<t)lo=mid+1;else hi=mid-1}if(!found)add('Target tidak ditemukan.',a,[])}
+if(current==='gcd'){let a=Math.abs(Number(vals[0])),b=Math.abs(Number(vals[1]));while(b!==0){let r=a%b;add(a+' = '+Math.floor(a/b)+' × '+b+' + '+r+'  →  (a,b)=('+b+','+r+')',[a,b,r],['active','pivot','done']);[a,b]=[b,r]}add('FPB = '+a,[a],['done'])}
+if(current==='power'){let b=Number(vals[0]),e=Math.max(0,Math.floor(Number(vals[1]))),result=1,base=b,exp=e;while(exp>0){add('Basis '+base+', eksponen '+exp+', hasil sementara '+result,[result,base,exp],['done','active','pivot']);if(exp%2===1)result*=base;base*=base;exp=Math.floor(exp/2)}add(b+'^'+e+' = '+result,[result],['done'])}
+if(current==='hull'){let pts=parsePts(vals[0]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);let lo=[],up=[];for(let p of pts){while(lo.length>=2&&cross(lo.at(-2),lo.at(-1),p)<=0)lo.pop();lo.push(p);add('Membangun batas bawah; titik aktif ('+p+')',lo.map(x=>x[0]+x[1]/100),lo.map(()=> 'done'))}for(let p of [...pts].reverse()){while(up.length>=2&&cross(up.at(-2),up.at(-1),p)<=0)up.pop();up.push(p);add('Membangun batas atas; titik aktif ('+p+')',up.map(x=>x[0]+x[1]/100),up.map(()=> 'done'))}let hull=lo.slice(0,-1).concat(up.slice(0,-1));add('Convex Hull memiliki '+hull.length+' titik sudut: '+hull.map(p=>'('+p+')').join(' '),hull.map(x=>x[0]+x[1]/100),hull.map(()=> 'done'))}
+if(current==='closest'){let pts=parsePts(vals[0]);let best=Infinity,pair=null;for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){let d=Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1]);add('Bandingkan ('+pts[i]+') dan ('+pts[j]+'), jarak '+d.toFixed(3),[d],['active']);if(d<best){best=d;pair=[pts[i],pts[j]]}}if(pair)add('Pasangan terdekat: ('+pair[0]+') dan ('+pair[1]+'), jarak '+best.toFixed(3),[best],['done'])}
+if(!steps.length)add('Masukkan data yang valid untuk menjalankan simulasi.',[],[]);
+render();
+}
+function render(){let s=steps[index];$('#bar').style.width=(steps.length?Math.max(0,(index+1)/steps.length*100):0)+'%';if(!s){$('#stage').innerHTML='<div class="stage-note">Tekan “Langkah berikutnya” untuk memulai simulasi.</div>';$('#log').innerHTML='<div>Simulasi belum dijalankan.</div>';return}
+let arr=s.arr||[];$('#stage').innerHTML='<div class="stage-note">'+esc(s.label)+'</div><div class="array">'+arr.map((v,i)=>'<div class="cell '+(s.cls[i]||'')+'">'+esc(String(v))+'<small>'+i+'</small></div>').join('')+'</div><div class="stage-note">Langkah '+(index+1)+' dari '+steps.length+'</div>';
+$('#log').innerHTML=steps.slice(0,index+1).map((x,i)=>'<div><b>'+(i+1)+'.</b> '+esc(x.label)+'</div>').join('');$('#log').scrollTop=$('#log').scrollHeight}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function select(id){current=id;document.querySelectorAll('.alg').forEach(b=>b.classList.toggle('active',b.dataset.id===id));let m=meta[id];$('#category').textContent=m.cat;$('#title').textContent=m.title;$('#desc').textContent=m.desc;$('#complexity').textContent=m.complexity;$('#how').textContent=m.how;$('#feature').textContent=m.feature;$('#inputs').innerHTML=m.fields.map((f,i)=>'<label>'+f[0]+'<input data-i="'+i+'" value="'+esc(f[1])+'"></label>').join('')+'<button class="action primary" id="run">Bangun simulasi</button>';$('#run').onclick=build;build()}
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('[data-id]');if(b)select(b.dataset.id)});
+$('#next').onclick=()=>{stop();if(index<steps.length-1){index++;render()}};
+$('#prev').onclick=()=>{stop();if(index>=0){index--;render()}};
+$('#reset').onclick=()=>{stop();index=-1;render()};
+$('#play').onclick=()=>{if(timer){stop();return}if(index>=steps.length-1)index=-1;$('#play').textContent='Ⅱ Jeda';timer=setInterval(()=>{if(index<steps.length-1){index++;render()}else stop()},Number($('#speed').value))};
+select('merge');
+</script></body></html>
