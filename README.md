@@ -27,3 +27,13 @@ Setelah GitHub Pages selesai membangun situs, alamat aplikasi akan tersedia di:
 Pilih algoritma, ubah nilai input, lalu gunakan Putar, Sebelumnya, Langkah berikutnya, Ulangi, dan Kecepatan.
 
 > Catatan pembelajaran: visualisasi Closest Pair pada versi ini memakai pemeriksaan pasangan secara langsung sebagai ilustrasi konsep jarak minimum. Ini belum merupakan implementasi divide-and-conquer optimal O(n log n).
+
+
+## Visual pembelajaran
+Versi terbaru menambahkan:
+- **Diagram arsitektur Divide and Conquer:** Input → Divide → Conquer → Combine.
+- **Diagram arsitektur Decrease and Conquer:** Input → Decrease → Solve → Base Case.
+- **Visual pipeline simulasi:** tahap input, proses, pemeriksaan, dan output akan disorot mengikuti posisi langkah simulasi.
+- **Peta konsep perbedaan** kedua strategi serta alur kerja aplikasi.
+
+Diagram arsitektur menjelaskan pola penyelesaian masalah secara konseptual, sedangkan panel simulasi memperlihatkan progres algoritma yang dipilih.
